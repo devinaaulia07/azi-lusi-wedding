@@ -122,7 +122,6 @@
          1. FULLSCREEN COVER / SPLASH SCREEN
     =================================================== -->
     <section id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-stone-900 via-sage-950 to-stone-900 text-stone-100 px-4 transition-all duration-1000">
-        <!-- Botanical Vector Background Pattern -->
         <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
             <svg class="w-[600px] h-[600px] text-champagne-400" viewBox="0 0 200 200" fill="currentColor">
                 <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
@@ -163,7 +162,8 @@
                 <p class="text-[10px] text-stone-400 mt-1 italic">*Mohon maaf bila ada kesalahan penulisan nama/gelar</p>
             </div>
 
-          <button id="btn-open-invitation" onclick="openInvitation()" class="relative group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-stone-900 font-semibold shadow-lg hover:shadow-champagne-500/40 transform hover:-translate-y-0.5 transition-all duration-300 focus:outline-none">
+            <!-- Perbaikan: Hapus onclick ganda, ditangani langsung oleh event listener JS -->
+            <button id="btn-open-invitation" class="relative group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-stone-900 font-semibold shadow-lg hover:shadow-champagne-500/40 transform hover:-translate-y-0.5 transition-all duration-300 focus:outline-none">
                 <i class="fa-solid fa-envelope-open-text text-base transition-transform group-hover:scale-110"></i>
                 <span class="tracking-wider text-xs uppercase font-bold">Buka Undangan</span>
             </button>
@@ -171,24 +171,22 @@
     </section>
 
     <!-- ==============================================
-         AUDIO FLOATING BUTTON (Melodi Romantis Akad)
+         AUDIO FLOATING BUTTON
     =================================================== -->
     <div class="fixed top-5 right-5 z-40">
         <button id="music-toggle-btn" class="w-12 h-12 rounded-full bg-sage-800/85 hover:bg-sage-900 text-champagne-300 shadow-xl border border-champagne-400/50 flex items-center justify-center transition-all duration-300 focus:outline-none backdrop-blur-md" title="Nyalakan / Matikan Musik">
-            <i id="music-icon" class="fa-solid fa-compact-disc text-xl animate-spin-slow"></i>
+            <!-- Perbaikan: animate-spin-slow hanya aktif saat lagu berputar -->
+            <i id="music-icon" class="fa-solid fa-compact-disc text-xl"></i>
         </button>
     </div>
 
     <audio id="wedding-audio" src="videoplayback (2).m4a" preload="auto" loop></audio>
     
-    <!-- MAIN INVITATION CONTENT WRAPPER (Initially overflow hidden until opened) -->
+    <!-- MAIN INVITATION CONTENT WRAPPER -->
     <main id="main-content" class="relative max-w-xl mx-auto shadow-2xl bg-champagne-100 min-h-screen pb-28 border-x border-sage-100">
 
-        <!-- ==============================================
-             HERO SECTION
-        =================================================== -->
+        <!-- HERO SECTION -->
         <section id="hero" class="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-6 py-16 overflow-hidden bg-gradient-to-b from-sage-100/70 via-champagne-100 to-white">
-            <!-- Decorative Botanical Corner SVGs -->
             <div class="absolute -top-10 -left-10 w-44 h-44 opacity-20 pointer-events-none text-sage-600">
                 <svg viewBox="0 0 200 200" fill="currentColor">
                     <path d="M45.7,118.8c0,0-17.6,18.7-27.4,41.9c-9.8,23.2-12,38.8-12,38.8s15.9-1.9,39.2-11.4c23.3-9.5,42.3-26.8,42.3-26.8S69.3,142.1,45.7,118.8z"/>
@@ -236,7 +234,6 @@
                 </div>
             </div>
 
-            <!-- Save To Calendar Quick CTA -->
             <div class="reveal-item mt-6">
                 <a href="#acara" class="inline-flex items-center gap-2 text-xs font-semibold text-sage-700 hover:text-sage-900 transition-colors">
                     <span>Lihat Jadwal & Lokasi</span>
@@ -245,9 +242,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             KUTIPAN AYAT SUCI (Ar-Rum 21)
-        =================================================== -->
+        <!-- KUTIPAN AYAT SUCI -->
         <section class="py-12 px-6 text-center bg-white border-y border-sage-100">
             <div class="reveal-item max-w-md mx-auto">
                 <i class="fa-solid fa-dove text-2xl text-champagne-500 mb-4"></i>
@@ -258,9 +253,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             PASANGAN MEMPELAI SECTION
-        =================================================== -->
+        <!-- PASANGAN MEMPELAI SECTION -->
         <section id="pasangan" class="py-16 px-6">
             <div class="text-center reveal-item mb-12">
                 <span class="text-xs tracking-widest text-champagne-600 font-bold uppercase">Maha Suci Allah</span>
@@ -269,14 +262,12 @@
             </div>
 
             <div class="space-y-8">
-                <!-- Mempelai Pria (Muhammad Azi Ridwan Mas) - Monogram Ornamen Tanpa Foto -->
+                <!-- Mempelai Pria -->
                 <div class="reveal-item glass-card p-8 rounded-3xl shadow-md border border-white text-center relative overflow-hidden">
                     <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center">
-                        <!-- Floral Wreath SVG Frame -->
                         <svg class="absolute inset-0 w-full h-full text-sage-600/80" viewBox="0 0 100 100" fill="none" stroke="currentColor">
                             <circle cx="50" cy="50" r="44" stroke-width="1.2" stroke-dasharray="2 3" stroke="#C5A059"/>
                             <circle cx="50" cy="50" r="40" stroke-width="1.5" stroke="#526e53"/>
-                            <!-- Daun Vektor Ornamen -->
                             <path d="M50 6 C52 14 60 18 50 24 C40 18 48 14 50 6 Z" fill="#526e53"/>
                             <path d="M50 94 C52 86 60 82 50 76 C40 82 48 86 50 94 Z" fill="#526e53"/>
                             <path d="M6 50 C14 52 18 60 24 50 C18 40 14 48 6 50 Z" fill="#526e53"/>
@@ -289,28 +280,23 @@
 
                     <h3 class="font-serif text-2xl font-bold text-stone-900">Muhammad Azi Ridwan Mas</h3>
                     <p class="text-xs text-sage-600 font-semibold tracking-wider mt-1 uppercase">Mempelai Pria</p>
-                    
                     <div class="h-px w-16 bg-champagne-300 mx-auto my-4"></div>
-                    
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Putra tercinta dari:<br>
                         <strong class="font-semibold text-stone-800 text-sm">Bpk. Ayi</strong><br>& <strong class="font-semibold text-stone-800 text-sm">Ibu Imas Kurniasih</strong>
                     </p>
                 </div>
 
-                <!-- Simbol Dan (&) -->
                 <div class="text-center reveal-item">
                     <span class="font-script text-5xl text-champagne-500 drop-shadow-sm">&</span>
                 </div>
 
-                <!-- Mempelai Wanita (Lusi Agustiani) - Monogram Ornamen Tanpa Foto -->
+                <!-- Mempelai Wanita -->
                 <div class="reveal-item glass-card p-8 rounded-3xl shadow-md border border-white text-center relative overflow-hidden">
                     <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center">
-                        <!-- Floral Wreath SVG Frame -->
                         <svg class="absolute inset-0 w-full h-full text-champagne-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
                             <circle cx="50" cy="50" r="44" stroke-width="1.2" stroke-dasharray="2 3" stroke="#526e53"/>
                             <circle cx="50" cy="50" r="40" stroke-width="1.5" stroke="#C5A059"/>
-                            <!-- Daun Vektor Ornamen -->
                             <path d="M50 6 C52 14 60 18 50 24 C40 18 48 14 50 6 Z" fill="#C5A059"/>
                             <path d="M50 94 C52 86 60 82 50 76 C40 82 48 86 50 94 Z" fill="#C5A059"/>
                             <path d="M6 50 C14 52 18 60 24 50 C18 40 14 48 6 50 Z" fill="#C5A059"/>
@@ -323,9 +309,7 @@
 
                     <h3 class="font-serif text-2xl font-bold text-stone-900">Lusi Agustiani</h3>
                     <p class="text-xs text-sage-600 font-semibold tracking-wider mt-1 uppercase">Mempelai Wanita</p>
-                    
                     <div class="h-px w-16 bg-champagne-300 mx-auto my-4"></div>
-                    
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Putri tercinta dari:<br>
                         <strong class="font-semibold text-stone-800 text-sm">Bpk. Yanto</strong><br>& <strong class="font-semibold text-stone-800 text-sm">Ibu Erna (Almh.)</strong>
@@ -334,9 +318,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             DETAIL ACARA SECTION (AKAD & RESEPSI)
-        =================================================== -->
+        <!-- DETAIL ACARA SECTION -->
         <section id="acara" class="py-16 px-6 bg-gradient-to-b from-white via-champagne-100 to-white">
             <div class="text-center reveal-item mb-12">
                 <span class="text-xs tracking-widest text-champagne-600 font-bold uppercase">Waktu & Tempat</span>
@@ -412,7 +394,8 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                        <a href=https://www.google.com/maps/place/LKP+Darussalam/@-7.1176573,107.9406262,17z/data=!4m14!1m7!3m6!1s0x2e68b7007831ecfd:0xb6e75160c137025a!2sKampung+Sindang+langon! target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sage-800 text-white text-xs font-semibold hover:bg-sage-900 shadow-md transition-all">
+                        <!-- Perbaikan: Tambahkan tanda kutip pada href -->
+                        <a href="https://www.google.com/maps/place/LKP+Darussalam/@-7.1176573,107.9406262,17z/data=!4m14!1m7!3m6!1s0x2e68b7007831ecfd:0xb6e75160c137025a!2sKampung+Sindang+langon!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sage-800 text-white text-xs font-semibold hover:bg-sage-900 shadow-md transition-all">
                             <i class="fa-solid fa-diamond-turn-right"></i>
                             <span>Buka Google Maps</span>
                         </a>
@@ -425,9 +408,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             OUR LOVE STORY / KISAH KASIH (TANPA FOTO)
-        =================================================== -->
+        <!-- OUR LOVE STORY -->
         <section id="cerita" class="py-16 px-6">
             <div class="text-center reveal-item mb-10">
                 <span class="text-xs tracking-widest text-champagne-600 font-bold uppercase">Untaian Cerita</span>
@@ -435,7 +416,6 @@
                 <p class="text-xs text-stone-500 max-w-sm mx-auto mt-2">Sebuah perjalanan takdir yang dipersatukan oleh doa dan ketulusan hati.</p>
             </div>
 
-            <!-- Story Cards dengan Ornamen Kaligrafi & Simbol Islami -->
             <div class="space-y-5 reveal-item">
                 <div class="p-6 rounded-3xl bg-white shadow-sm border border-sage-100 flex items-start gap-4 hover:shadow-md transition-shadow">
                     <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 text-base">
@@ -472,9 +452,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             AMPLOP DIGITAL / TANDA KASIH
-        =================================================== -->
+        <!-- AMPLOP DIGITAL -->
         <section id="hadiah" class="py-16 px-6 bg-sage-50/60 border-t border-sage-100">
             <div class="text-center reveal-item mb-10">
                 <span class="text-xs tracking-widest text-champagne-600 font-bold uppercase">Tanda Kasih</span>
@@ -483,14 +461,13 @@
             </div>
 
             <div class="space-y-4 max-w-md mx-auto reveal-item">
-                <!-- Rekening : SeaBank -->
                 <div class="bg-white p-5 rounded-3xl shadow-sm border border-sage-200">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="font-bold text-sm text-blue-800">SEABANK </span>
+                        <span class="font-bold text-sm text-blue-800">SEABANK</span>
                         <i class="fa-solid fa-credit-card text-stone-400"></i>
                     </div>
                     <p class="text-xs text-stone-500">Nomor Rekening:</p>
-                    <p id="rekening-seabank" class="font-mono text-base font-bold text-stone-800 tracking-wider">901131686738 </p>
+                    <p id="rekening-seabank" class="font-mono text-base font-bold text-stone-800 tracking-wider">901131686738</p>
                     <p class="text-xs text-stone-600 mt-0.5">a.n <span class="font-semibold">Lusi Agustiani</span></p>
 
                     <button onclick="copyToClipboard('901131686738', 'Rekening SEABANK')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold hover:bg-sage-200 flex items-center justify-center gap-2 transition-colors">
@@ -500,9 +477,7 @@
             </div>
         </section>
 
-        <!-- ==============================================
-             RSVP & BUKU UCAPAN DOA
-        =================================================== -->
+        <!-- RSVP & BUKU UCAPAN DOA -->
         <section id="rsvp" class="py-16 px-6 bg-white">
             <div class="text-center reveal-item mb-10">
                 <span class="text-xs tracking-widest text-champagne-600 font-bold uppercase">Buku Tamu</span>
@@ -510,7 +485,6 @@
                 <p class="text-xs text-stone-500 max-w-sm mx-auto mt-2">Kirimkan doa dan konfirmasi kehadiran Anda untuk melengkapi kebahagiaan kami.</p>
             </div>
 
-            <!-- Form RSVP -->
             <div class="reveal-item max-w-md mx-auto glass-card p-6 rounded-3xl shadow-lg border border-sage-100">
                 <form id="rsvp-form" class="space-y-4">
                     <div>
@@ -538,23 +512,18 @@
                     </button>
                 </form>
 
-                <!-- Daftar Ucapan -->
                 <div class="mt-8 border-t border-stone-100 pt-6">
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="text-xs font-bold text-stone-800 uppercase tracking-wider">Doa dari Sahabat & Kerabat</h4>
                         <span id="wishes-count" class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-semibold">0 Ucapan</span>
                     </div>
 
-                    <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
-                        <!-- Komentar akan di-render di sini via JS -->
-                    </div>
+                    <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ==============================================
-             PENUTUP / FOOTER
-        =================================================== -->
+        <!-- PENUTUP / FOOTER -->
         <footer class="py-14 px-6 text-center bg-sage-900 text-stone-300">
             <div class="reveal-item max-w-sm mx-auto space-y-4">
                 <p class="text-xs leading-relaxed text-stone-300">
@@ -573,9 +542,7 @@
 
     </main>
 
-    <!-- ==============================================
-         BOTTOM FLOATING NAVIGATION
-    =================================================== -->
+    <!-- BOTTOM FLOATING NAVIGATION -->
     <nav class="fixed bottom-4 inset-x-0 z-30 max-w-xs mx-auto px-4 py-2 bg-stone-900/80 backdrop-blur-md rounded-full shadow-2xl border border-white/20 flex items-center justify-around text-stone-300">
         <a href="#hero" class="p-2 hover:text-champagne-300 transition-colors text-center" title="Beranda">
             <i class="fa-solid fa-house text-sm"></i>
@@ -586,8 +553,8 @@
         <a href="#acara" class="p-2 hover:text-champagne-300 transition-colors text-center" title="Acara">
             <i class="fa-solid fa-calendar-days text-sm"></i>
         </a>
-        <a href="#cerita" class="p-2 hover:text-champagne-300 transition-colors text-center" title="Galeri">
-            <i class="fa-solid fa-image text-sm"></i>
+        <a href="#cerita" class="p-2 hover:text-champagne-300 transition-colors text-center" title="Kisah Cinta">
+            <i class="fa-solid fa-heart text-sm"></i>
         </a>
         <a href="#hadiah" class="p-2 hover:text-champagne-300 transition-colors text-center" title="Amplop Digital">
             <i class="fa-solid fa-gift text-sm"></i>
@@ -597,9 +564,7 @@
         </a>
     </nav>
 
-    <!-- ==============================================
-         CUSTOM TOAST NOTIFICATION
-    =================================================== -->
+    <!-- CUSTOM TOAST NOTIFICATION -->
     <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-50 bg-stone-900/90 text-white text-xs px-5 py-2.5 rounded-full shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none border border-white/20 flex items-center gap-2">
         <i class="fa-solid fa-circle-check text-green-400"></i>
         <span id="toast-message">Berhasil disalin!</span>
@@ -609,9 +574,7 @@
          JAVASCRIPT LOGIC
     =================================================== -->
     <script>
-        /* ----------------------------------------------------
-           1. URL PARAMETER (NAMA TAMU)
-        ------------------------------------------------------- */
+        /* 1. URL PARAMETER (NAMA TAMU) */
         window.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const toParam = urlParams.get('to') || urlParams.get('u');
@@ -624,77 +587,53 @@
             initFallingPetals();
         });
 
-        /* ----------------------------------------------------
-           2. WEB AUDIO API - INSTRUMENTAL AKUSTIK "WEDDING" STYLE
-        ------------------------------------------------------- */
+        /* 2. KONTROL AUDIO */
         const weddingAudio = document.getElementById('wedding-audio');
-const musicToggleBtn = document.getElementById('music-toggle-btn');
-const musicIcon = document.getElementById('music-icon');
-let isMusicPlaying = false;
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        let isMusicPlaying = false;
 
-function toggleMusic() {
-  if (!weddingAudio) return;
-  
-  if (isMusicPlaying) {
-    weddingAudio.pause();
-    if (musicIcon) musicIcon.classList.remove('animate-spin-slow');
-    isMusicPlaying = false;
-  } else {
-    weddingAudio.play().then(() => {
-      if (musicIcon) musicIcon.classList.add('animate-spin-slow');
-      isMusicPlaying = true;
-    }).catch(err => {
-      console.log('Autoplay ditahan browser:', err);
-    });
-  }
-}
+        function startMusic() {
+            if (!weddingAudio) return;
+            weddingAudio.play().then(() => {
+                isMusicPlaying = true;
+                if (musicIcon) musicIcon.classList.add('animate-spin-slow');
+            }).catch(err => {
+                console.log('Autoplay ditahan browser:', err);
+            });
+        }
 
-if (musicToggleBtn) {
-  musicToggleBtn.addEventListener('click', toggleMusic);
-}
+        function toggleMusic() {
+            if (!weddingAudio) return;
+            if (isMusicPlaying) {
+                weddingAudio.pause();
+                if (musicIcon) musicIcon.classList.remove('animate-spin-slow');
+                isMusicPlaying = false;
+            } else {
+                startMusic();
+            }
+        }
 
-function openInvitation() {
-  const cover = document.getElementById('cover');
-  const weddingAudio = document.getElementById('wedding-audio');
-  const musicIcon = document.getElementById('music-icon');
+        if (musicToggleBtn) {
+            musicToggleBtn.addEventListener('click', toggleMusic);
+        }
 
-  // Putar lagu langsung saat cover dibuka
-  if (weddingAudio) {
-    weddingAudio.play().then(() => {
-      isMusicPlaying = true;
-      if (musicIcon) musicIcon.classList.add('animate-spin-slow');
-    }).catch(err => {
-      console.log('Error pemutaran audio:', err);
-    });
-  }
-
-  // Sembunyikan cover
-  if (cover) {
-    cover.classList.add('cover-hide');
-    setTimeout(() => {
-      cover.style.display = 'none';
-    }, 900);
-  }
-}
-        /* ----------------------------------------------------
-           3. BUKA UNDANGAN (SPLASH SCREEN TRANSISI)
-        ------------------------------------------------------- */
+        /* 3. BUKA UNDANGAN (SPLASH SCREEN TRANSISI) */
         const btnOpen = document.getElementById('btn-open-invitation');
         const coverScreen = document.getElementById('cover-screen');
 
-        btnOpen.addEventListener('click', () => {
-            coverScreen.classList.add('cover-exit');
-            startMusic();
-            setTimeout(() => {
-                coverScreen.style.display = 'none';
-            }, 1000);
-        });
+        if (btnOpen && coverScreen) {
+            btnOpen.addEventListener('click', () => {
+                coverScreen.classList.add('cover-exit');
+                startMusic();
+                setTimeout(() => {
+                    coverScreen.style.display = 'none';
+                }, 1000);
+            });
+        }
 
-        /* ----------------------------------------------------
-           4. COUNTDOWN TIMER (13 DESEMBER 2026, 08:00 WIB)
-        ------------------------------------------------------- */
+        /* 4. COUNTDOWN TIMER (13 DESEMBER 2026, 08:00 WIB) */
         function startCountdown() {
-            // Target: 13 Des 2026 08:00 WIB (UTC+7)
             const targetDate = new Date('2026-12-13T08:00:00+07:00').getTime();
 
             const timer = setInterval(() => {
@@ -722,9 +661,7 @@ function openInvitation() {
             }, 1000);
         }
 
-        /* ----------------------------------------------------
-           5. INTERSECTION OBSERVER (REVEAL ANIMATIONS)
-        ------------------------------------------------------- */
+        /* 5. INTERSECTION OBSERVER (REVEAL ANIMATIONS) */
         function initObserver() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -737,9 +674,7 @@ function openInvitation() {
             document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
         }
 
-        /* ----------------------------------------------------
-           6. COPY TO CLIPBOARD & TOAST
-        ------------------------------------------------------- */
+        /* 6. COPY TO CLIPBOARD & TOAST */
         function copyToClipboard(text, label) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
@@ -767,9 +702,7 @@ function openInvitation() {
             }, 2500);
         }
 
-        /* ----------------------------------------------------
-           7. ADD TO CALENDAR (.ICS DOWNLOAD)
-        ------------------------------------------------------- */
+        /* 7. ADD TO CALENDAR (.ICS DOWNLOAD) */
         document.getElementById('btn-add-calendar').addEventListener('click', () => {
             const icsData = [
                 'BEGIN:VCALENDAR',
@@ -778,8 +711,8 @@ function openInvitation() {
                 'BEGIN:VEVENT',
                 'UID:azi-lusi-wedding-2026',
                 'DTSTAMP:20261213T010000Z',
-                'DTSTART:20261213T010000Z', // 08:00 WIB = 01:00 UTC
-                'DTEND:20261213T070000Z',   // 14:00 WIB
+                'DTSTART:20261213T010000Z',
+                'DTEND:20261213T070000Z',
                 'SUMMARY:Pernikahan Azi & Lusi',
                 'DESCRIPTION:Pernikahan Suci Azi & Lusi di Garut. Mohon doa restunya!',
                 'LOCATION:Kp. Sindang Langon Rt/Rw 03/03, Desa Cimareme, Kec. Banyuresmi, Garut 44191',
@@ -799,9 +732,7 @@ function openInvitation() {
             showToast("Jadwal kalender telah diunduh!");
         });
 
-        /* ----------------------------------------------------
-           8. RSVP & BUKU UCAPAN (LOCALSTORAGE)
-        ------------------------------------------------------- */
+        /* 8. RSVP & BUKU UCAPAN (LOCALSTORAGE) */
         const defaultWishes = [
             {
                 nama: "Rifki & Keluarga",
@@ -878,9 +809,7 @@ function openInvitation() {
             showToast("Terima kasih atas doa restunya!");
         });
 
-        /* ----------------------------------------------------
-           9. FALLING PETALS (CSS PARTICLE GENERATOR)
-        ------------------------------------------------------- */
+        /* 9. FALLING PETALS */
         function initFallingPetals() {
             const container = document.getElementById('petal-container');
             const petalIcons = ['🌸', '🍃', '✨'];
