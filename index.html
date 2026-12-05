@@ -20,6 +20,7 @@
                             600: '#526e53',
                             800: '#3a4e3b',
                             900: '#263427',
+                            950: '#172018',
                         },
                         champagne: {
                             100: '#FAF7F2',
@@ -47,7 +48,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Custom Keyframe Animations */
         @keyframes spinSlow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -64,7 +64,6 @@
             animation: float 4s ease-in-out infinite;
         }
 
-        /* Falling Petals */
         .petal {
             position: fixed;
             top: -10%;
@@ -85,7 +84,6 @@
             }
         }
 
-        /* Glassmorphism */
         .glass-card {
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(10px);
@@ -93,7 +91,6 @@
             border: 1px solid rgba(255, 255, 255, 0.7);
         }
 
-        /* Reveal Animation on Scroll */
         .reveal-item {
             opacity: 0;
             transform: translateY(30px);
@@ -104,7 +101,6 @@
             transform: translateY(0);
         }
 
-        /* Smooth Hide for Cover */
         .cover-exit {
             transform: translateY(-100%);
             opacity: 0;
@@ -119,7 +115,7 @@
     <div id="petal-container" class="pointer-events-none fixed inset-0 z-30 overflow-hidden"></div>
 
     <!-- ==============================================
-1. FULLSCREEN COVER / SPLASH SCREEN
+         1. FULLSCREEN COVER / SPLASH SCREEN
     =================================================== -->
     <section id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-stone-900 via-sage-950 to-stone-900 text-stone-100 px-4 transition-all duration-1000">
         <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center">
@@ -162,7 +158,6 @@
                 <p class="text-[10px] text-stone-400 mt-1 italic">*Mohon maaf bila ada kesalahan penulisan nama/gelar</p>
             </div>
 
-            <!-- Perbaikan: Hapus onclick ganda, ditangani langsung oleh event listener JS -->
             <button id="btn-open-invitation" class="relative group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-stone-900 font-semibold shadow-lg hover:shadow-champagne-500/40 transform hover:-translate-y-0.5 transition-all duration-300 focus:outline-none">
                 <i class="fa-solid fa-envelope-open-text text-base transition-transform group-hover:scale-110"></i>
                 <span class="tracking-wider text-xs uppercase font-bold">Buka Undangan</span>
@@ -175,7 +170,6 @@
     =================================================== -->
     <div class="fixed top-5 right-5 z-40">
         <button id="music-toggle-btn" class="w-12 h-12 rounded-full bg-sage-800/85 hover:bg-sage-900 text-champagne-300 shadow-xl border border-champagne-400/50 flex items-center justify-center transition-all duration-300 focus:outline-none backdrop-blur-md" title="Nyalakan / Matikan Musik">
-            <!-- Perbaikan: animate-spin-slow hanya aktif saat lagu berputar -->
             <i id="music-icon" class="fa-solid fa-compact-disc text-xl"></i>
         </button>
     </div>
@@ -394,11 +388,10 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                        <!-- Perbaikan: Tambahkan tanda kutip pada href -->
-                    <a href="https://maps.app.goo.gl/PyY8BZhU62yPYKn69" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sage-800 text-white text-xs font-semibold hover:bg-sage-900 shadow-md transition-all">
-    <i class="fa-solid fa-diamond-turn-right"></i>
-    <span>Buka Google Maps</span>
-</a>
+                        <a href="https://maps.app.goo.gl/PyY8BZhU62yPYKn69" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sage-800 text-white text-xs font-semibold hover:bg-sage-900 shadow-md transition-all">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            <span>Buka Google Maps</span>
+                        </a>
                         <button id="btn-add-calendar" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-sage-300 text-sage-800 text-xs font-semibold hover:bg-sage-50 shadow-sm transition-all">
                             <i class="fa-regular fa-calendar-plus"></i>
                             <span>Simpan ke Kalender</span>
@@ -489,7 +482,7 @@
                 <form id="rsvp-form" class="space-y-4">
                     <div>
                         <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap</label>
-                        <input type="text" id="input-nama" required placeholder="Tuliskan nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-sage-400 focus:outline-none">
+                        <input type="text" id="input-nama" required minlength="2" maxlength="60" placeholder="Tuliskan nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-sage-400 focus:outline-none">
                     </div>
 
                     <div>
@@ -503,10 +496,10 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-stone-700 mb-1">Ucapan & Doa Restu</label>
-                        <textarea id="input-pesan" required rows="3" placeholder="Tulis doa restu untuk Azi & Lusi..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-sage-400 focus:outline-none"></textarea>
+                        <textarea id="input-pesan" required minlength="2" maxlength="500" rows="3" placeholder="Tulis doa restu untuk Azi & Lusi..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-xs focus:ring-2 focus:ring-sage-400 focus:outline-none"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3 rounded-xl bg-sage-800 text-white font-semibold text-xs tracking-wider shadow-md hover:bg-sage-900 transition-colors flex items-center justify-center gap-2">
+                    <button type="submit" id="btn-submit-wish" class="w-full py-3 rounded-xl bg-sage-800 text-white font-semibold text-xs tracking-wider shadow-md hover:bg-sage-900 transition-colors flex items-center justify-center gap-2 disabled:opacity-60">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>Kirim Ucapan</span>
                     </button>
@@ -515,10 +508,12 @@
                 <div class="mt-8 border-t border-stone-100 pt-6">
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="text-xs font-bold text-stone-800 uppercase tracking-wider">Doa dari Sahabat & Kerabat</h4>
-                        <span id="wishes-count" class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-semibold">0 Ucapan</span>
+                        <span id="wishes-count" class="text-[11px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-semibold">Memuat...</span>
                     </div>
 
-                    <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+                    <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <p class="text-xs text-stone-400 text-center py-4">Memuat ucapan dari tamu...</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -571,7 +566,7 @@
     </div>
 
     <!-- ==============================================
-         JAVASCRIPT LOGIC
+         JAVASCRIPT LOGIC (UI, AUDIO, COUNTDOWN)
     =================================================== -->
     <script>
         /* 1. URL PARAMETER (NAMA TAMU) */
@@ -579,9 +574,11 @@
             const urlParams = new URLSearchParams(window.location.search);
             const toParam = urlParams.get('to') || urlParams.get('u');
             if (toParam) {
-                document.getElementById('guest-name').innerText = decodeURIComponent(toParam);
+                const decodedName = decodeURIComponent(toParam);
+                document.getElementById('guest-name').innerText = decodedName;
+                const inputNama = document.getElementById('input-nama');
+                if (inputNama) inputNama.value = decodedName;
             }
-            renderWishes();
             startCountdown();
             initObserver();
             initFallingPetals();
@@ -732,84 +729,7 @@
             showToast("Jadwal kalender telah diunduh!");
         });
 
-        /* 8. RSVP & BUKU UCAPAN (LOCALSTORAGE) */
-        const defaultWishes = [
-            {
-                nama: "Rifki & Keluarga",
-                kehadiran: "Hadir",
-                pesan: "Barakallahu lakum wa baraka alaikum. Selamat buat Azi dan Lusi! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.",
-                waktu: "1 jam yang lalu"
-            },
-            {
-                nama: "Siti Rahmawati",
-                kehadiran: "Hadir",
-                pesan: "Selamat berbahagia Lusi sayang dan suami. Lancar sampai hari H yaa!",
-                waktu: "3 jam yang lalu"
-            }
-        ];
-
-        function getStoredWishes() {
-            const saved = localStorage.getItem('azi_lusi_wishes');
-            return saved ? JSON.parse(saved) : defaultWishes;
-        }
-
-        function renderWishes() {
-            const list = getStoredWishes();
-            const container = document.getElementById('wishes-list');
-            const countEl = document.getElementById('wishes-count');
-
-            countEl.innerText = `${list.length} Ucapan`;
-            container.innerHTML = '';
-
-            list.forEach(w => {
-                const card = document.createElement('div');
-                card.className = "p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs";
-                
-                let badgeClass = "bg-green-100 text-green-700";
-                if (w.kehadiran === "Tidak Hadir") badgeClass = "bg-red-100 text-red-700";
-                if (w.kehadiran === "Ragu-ragu") badgeClass = "bg-amber-100 text-amber-700";
-
-                card.innerHTML = `
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="font-bold text-stone-800">${escapeHtml(w.nama)}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${badgeClass}">${w.kehadiran}</span>
-                    </div>
-                    <p class="text-stone-600 mt-1">${escapeHtml(w.pesan)}</p>
-                    <span class="text-[10px] text-stone-400 mt-1 block">${w.waktu}</span>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nama = document.getElementById('input-nama').value.trim();
-            const kehadiran = document.getElementById('input-kehadiran').value;
-            const pesan = document.getElementById('input-pesan').value.trim();
-
-            if (!nama || !pesan) return;
-
-            const wishes = getStoredWishes();
-            wishes.unshift({
-                nama: nama,
-                kehadiran: kehadiran,
-                pesan: pesan,
-                waktu: "Baru saja"
-            });
-
-            localStorage.setItem('azi_lusi_wishes', JSON.stringify(wishes));
-            renderWishes();
-            document.getElementById('rsvp-form').reset();
-            showToast("Terima kasih atas doa restunya!");
-        });
-
-        /* 9. FALLING PETALS */
+        /* 8. FALLING PETALS */
         function initFallingPetals() {
             const container = document.getElementById('petal-container');
             const petalIcons = ['🌸', '🍃', '✨'];
@@ -830,6 +750,118 @@
                 }, 9000);
             }, 1200);
         }
+    </script>
+
+    <!-- ==============================================
+         9. FIREBASE REALTIME DATABASE (RSVP & BUKU UCAPAN)
+    =================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB4KVpVwB57TaRYImz2KLRkwykeHi8ImVw",
+            authDomain: "undangan-azi-lusi.firebaseapp.com",
+            databaseURL: "https://undangan-azi-lusi-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "undangan-azi-lusi",
+            storageBucket: "undangan-azi-lusi.firebasestorage.app",
+            messagingSenderId: "195422122432",
+            appId: "1:195422122432:web:8e2c1716dfb3e0f9211825"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const wishesRef = ref(db, 'wishes_azi_lusi');
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatRelativeTime(timestamp) {
+            if (!timestamp || typeof timestamp !== 'number') return 'Baru saja';
+            const diffSeconds = Math.floor((Date.now() - timestamp) / 1000);
+            if (diffSeconds < 60) return 'Baru saja';
+            const diffMinutes = Math.floor(diffSeconds / 60);
+            if (diffMinutes < 60) return `${diffMinutes} menit yang lalu`;
+            const diffHours = Math.floor(diffMinutes / 60);
+            if (diffHours < 24) return `${diffHours} jam yang lalu`;
+            const diffDays = Math.floor(diffHours / 24);
+            if (diffDays < 30) return `${diffDays} hari yang lalu`;
+            return new Date(timestamp).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Dengarkan perubahan ucapan secara real-time untuk semua pengunjung
+        onValue(wishesRef, (snapshot) => {
+            const container = document.getElementById('wishes-list');
+            const countEl = document.getElementById('wishes-count');
+            const data = snapshot.val();
+
+            if (!data) {
+                countEl.innerText = '0 Ucapan';
+                container.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">Belum ada ucapan. Jadilah yang pertama mengirim doa!</p>';
+                return;
+            }
+
+            const list = Object.values(data).reverse();
+            countEl.innerText = `${list.length} Ucapan`;
+            container.innerHTML = '';
+
+            list.forEach((w) => {
+                const card = document.createElement('div');
+                card.className = "p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs";
+
+                let badgeClass = "bg-green-100 text-green-700";
+                if (w.kehadiran === "Tidak Hadir") badgeClass = "bg-red-100 text-red-700";
+                if (w.kehadiran === "Ragu-ragu") badgeClass = "bg-amber-100 text-amber-700";
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-stone-800">${escapeHtml(w.nama || 'Tamu')}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${badgeClass}">${escapeHtml(w.kehadiran || 'Hadir')}</span>
+                    </div>
+                    <p class="text-stone-600 mt-1">${escapeHtml(w.pesan || '')}</p>
+                    <span class="text-[10px] text-stone-400 mt-1 block">${formatRelativeTime(w.createdAt)}</span>
+                `;
+                container.appendChild(card);
+            });
+        }, (error) => {
+            console.error('Gagal memuat ucapan:', error);
+            document.getElementById('wishes-count').innerText = 'Error';
+            document.getElementById('wishes-list').innerHTML = '<p class="text-xs text-red-500 text-center py-4">Gagal terhubung ke database ucapan.</p>';
+        });
+
+        // Kirim ucapan baru ke Firebase
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const kehadiran = document.getElementById('input-kehadiran').value;
+            const pesan = document.getElementById('input-pesan').value.trim();
+            const submitBtn = document.getElementById('btn-submit-wish');
+
+            if (nama.length < 2 || pesan.length < 2) {
+                showToast("Nama dan ucapan minimal 2 karakter.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            try {
+                await push(wishesRef, {
+                    nama: nama,
+                    kehadiran: kehadiran,
+                    pesan: pesan,
+                    createdAt: serverTimestamp()
+                });
+                document.getElementById('input-pesan').value = '';
+                showToast("Terima kasih atas doa restunya!");
+            } catch (err) {
+                console.error('Gagal mengirim ucapan:', err);
+                showToast("Gagal mengirim ucapan. Pastikan Rules Firebase sudah dipublish.");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
